@@ -1,0 +1,2 @@
+# No dependencies: this project uses only the Python standard library.
+# Requires Python 3.10+. Run with: python main.py
