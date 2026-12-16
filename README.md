@@ -1,9 +1,8 @@
-# blind-orchestrator
+# Separating research planning from search
 
-A tiny, fully offline miniature of a deep-research pipeline whose
-defining trick is that **the planner cannot search**. The architecture
-mirrors the open-source deep-research platform
-[Onyx](https://github.com/onyx-dot-app/onyx).
+The planner decomposes a research question without access to search.
+Other agents retrieve the evidence. The offline workflow illustrates a
+design used in [Onyx](https://github.com/onyx-dot-app/onyx).
 
 ## The idea
 
@@ -63,27 +62,7 @@ this demo neither needs nor checks it.
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    Q[User query] --> O["Orchestrator<br/>(NO search tool)"]
-    O --> B1[Task brief 1]
-    O --> B2[Task brief 2]
-    O --> B3[Task brief N]
-    B1 --> R1[Researcher 1]
-    B2 --> R2[Researcher 2]
-    B3 --> R3[Researcher 3]
-    C[(Document corpus)]
-    R1 <-->|search / read / think<br/>up to 8 cycles| C
-    R2 <-->|search / read / think| C
-    R3 <-->|search / read / think| C
-    R1 --> I1[Intermediate report<br/>local citations]
-    R2 --> I2[Intermediate report<br/>local citations]
-    R3 --> I3[Intermediate report<br/>local citations]
-    I1 --> S["Deterministic synthesizer<br/>(no LLM: dedupe + renumber)"]
-    I2 --> S
-    I3 --> S
-    S --> F[Final cited report]
-```
+![Separating research planning from search · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
